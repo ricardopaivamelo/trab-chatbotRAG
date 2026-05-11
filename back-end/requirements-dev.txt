@@ -1,0 +1,12 @@
+# Dependências apenas para desenvolvimento e testes.
+# Não instaladas na imagem Docker de produção (Dockerfile usa só requirements.txt).
+#
+# Uso:
+#   python -m venv .venv
+#   .venv\Scripts\activate          (Windows)
+#   pip install -r requirements.txt -r requirements-dev.txt
+#   pytest
+
+pytest==8.3.4
+pytest-asyncio==0.24.0
+pytest-cov==6.0.0

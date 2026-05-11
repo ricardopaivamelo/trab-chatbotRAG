@@ -1,0 +1,16 @@
+# Override automático de DESENVOLVIMENTO.
+# Docker Compose lê esse arquivo automaticamente além do docker-compose.yml.
+# Para produção: use `docker compose -f docker-compose.yml up` (sem override).
+#
+# Diferenças do dev vs prod:
+# - src/ é volume-mounted → mudanças no código aparecem sem rebuild
+# - uvicorn roda com --reload → reinicia ao salvar arquivo
+# - Logs em DEBUG por padrão
+
+services:
+  backend:
+    volumes:
+      - ./back-end/src:/app/src:ro
+    command: ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    environment:
+      LOG_LEVEL: DEBUG
